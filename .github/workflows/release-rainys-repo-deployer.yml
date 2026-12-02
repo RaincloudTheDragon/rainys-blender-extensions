@@ -1,0 +1,84 @@
+# Manual draft release for the rainys_repo_deployer vendor package (same shape as addon Create Release workflows).
+name: Create Release (rainys_repo_deployer)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional override (default: rainys-repo-deployer-v{version} from pyproject.toml)'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Get Version
+        id: get_version
+        env:
+          TAG_OVERRIDE: ${{ inputs.release_tag }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import tomllib
+          from pathlib import Path
+
+          data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          version = data["project"]["version"].strip()
+          bare = version.lstrip("v")
+
+          init_text = Path("rainys_repo_deployer/__init__.py").read_text(encoding="utf-8")
+          init_match = re.search(r'__version__\s*=\s*"([^"]+)"', init_text)
+          if not init_match:
+              raise SystemExit("rainys_repo_deployer/__init__.py missing __version__")
+          init_ver = init_match.group(1).strip().lstrip("v")
+          if init_ver != bare:
+              raise SystemExit(
+                  f"Version mismatch: pyproject.toml={bare} __init__.py={init_ver}"
+              )
+
+          override = (os.environ.get("TAG_OVERRIDE") or "").strip()
+          tag = override or f"rainys-repo-deployer-v{bare}"
+          zip_name = f"rainys_repo_deployer-{bare}.zip"
+
+          print(f"version={bare}")
+          print(f"tag={tag}")
+          print(f"zip_name={zip_name}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"version={bare}\n")
+              fh.write(f"tag={tag}\n")
+              fh.write(f"zip_name={zip_name}\n")
+          PY
+
+      - name: Build vendor zip
+        run: |
+          VER="${{ steps.get_version.outputs.version }}"
+          STAGE="dist/vendor"
+          mkdir -p "$STAGE"
+          cp -r rainys_repo_deployer "$STAGE/"
+          # Drop caches so the synced tree stays clean.
+          find "$STAGE" -type d -name "__pycache__" -prune -exec rm -rf {} + 2>/dev/null || true
+          cd "$STAGE"
+          zip -r "../../${{ steps.get_version.outputs.zip_name }}" rainys_repo_deployer
+
+      - name: Upload Release Asset
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.get_version.outputs.zip_name }}
+          tag_name: ${{ steps.get_version.outputs.tag }}
+          name: rainys_repo_deployer ${{ steps.get_version.outputs.version }}
+          draft: true
+          generate_release_notes: true

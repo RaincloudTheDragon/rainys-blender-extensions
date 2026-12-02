@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Type
 
-from .core import ensure_rainys_extensions_repo, repo_status
+from .core import deploy, repo_status
 
 
 def draw_preferences(layout, *, operator_id: str) -> None:
@@ -51,7 +51,7 @@ def register(operator_id: str) -> Type:
         bl_options = {"REGISTER"}
 
         def execute(self, context):
-            ok = ensure_rainys_extensions_repo(force=True)
+            ok = deploy(force=True)
             status = repo_status()
             if ok and status.get("state") == "configured":
                 self.report({"INFO"}, "Rainy's Extensions repository configured")

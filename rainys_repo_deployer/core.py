@@ -23,7 +23,7 @@ _REPO_FIELDS = {
 
 
 def _log(message: str) -> None:
-    print(f"RainysExtensionsRepo: {message}")
+    print(f"RainysRepoDeployer: {message}")
 
 
 def _get_repositories(prefs) -> Any | None:
@@ -131,9 +131,9 @@ def repo_status() -> dict[str, Any]:
     }
 
 
-def ensure_rainys_extensions_repo(*, force: bool = False, _deferred: bool = False) -> bool:
+def deploy(*, force: bool = False, _deferred: bool = False) -> bool:
     """
-    Ensure the Rainy's Extensions repository is registered in Blender.
+    Deploy (register/update) the Rainy's Extensions remote in Blender preferences.
 
     Opt-in only: call from a Deploy operator, never from add-on register().
     Returns True when the repo ends configured (already correct or just written).
@@ -151,7 +151,7 @@ def ensure_rainys_extensions_repo(*, force: bool = False, _deferred: bool = Fals
         _log("context restricted; scheduling repo check retry")
 
         def _retry():
-            ensure_rainys_extensions_repo(force=force, _deferred=True)
+            deploy(force=force, _deferred=True)
             return None
 
         bpy.app.timers.register(_retry, first_interval=0.5)
@@ -221,7 +221,7 @@ def ensure_rainys_extensions_repo(*, force: bool = False, _deferred: bool = Fals
             bpy.ops.wm.save_userpref()
             _log("preferences updated and saved")
         except Exception as exc:  # pragma: no cover
-            print(f"RainysExtensionsRepo: could not save preferences after repo update -> {exc}")
+            print(f"RainysRepoDeployer: could not save preferences after repo update -> {exc}")
             return False
     else:
         _log("preferences API unavailable; changes not persisted")
