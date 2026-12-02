@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rainys-extensions-repo"
+version = "1.0.0"
+description = "Opt-in Blender prefs helper to deploy Rainy's Extensions catalog remote"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "RaincloudTheDragon" }]
+
+[tool.setuptools.packages.find]
+include = ["rainys_extensions_repo*"]

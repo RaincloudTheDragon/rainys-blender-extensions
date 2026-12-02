@@ -1,0 +1,65 @@
+# Build and publish rainys_extensions_repo vendor zip on package tags.
+name: Release rainys_extensions_repo
+
+on:
+  push:
+    tags:
+      - "rainys-extensions-repo-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Resolve version from tag
+        id: ver
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#rainys-extensions-repo-v}"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Verify package version matches tag
+        run: |
+          VER="${{ steps.ver.outputs.version }}"
+          PKG_VER=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          INIT_VER=$(python -c "from pathlib import Path; import re; t=Path('rainys_extensions_repo/__init__.py').read_text(); print(re.search(r'__version__\s*=\s*\"([^\"]+)\"', t).group(1))")
+          if [ "$PKG_VER" != "$VER" ] || [ "$INIT_VER" != "$VER" ]; then
+            echo "Version mismatch: tag=$VER pyproject=$PKG_VER __init__=$INIT_VER"
+            exit 1
+          fi
+
+      - name: Build vendor zip
+        run: |
+          VER="${{ steps.ver.outputs.version }}"
+          STAGE="dist/vendor"
+          mkdir -p "$STAGE"
+          cp -r rainys_extensions_repo "$STAGE/"
+          # Drop caches so the synced tree stays clean.
+          find "$STAGE" -type d -name "__pycache__" -prune -exec rm -rf {} +
+          cd "$STAGE"
+          zip -r "../rainys_extensions_repo-${VER}.zip" rainys_extensions_repo
+
+      - name: Build wheel and sdist
+        run: |
+          pip install build
+          python -m build
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: rainys_extensions_repo ${{ steps.ver.outputs.version }}
+          files: |
+            dist/rainys_extensions_repo-${{ steps.ver.outputs.version }}.zip
+            dist/*.whl
+            dist/*.tar.gz
+          generate_release_notes: true
