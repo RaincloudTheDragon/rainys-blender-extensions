@@ -7,7 +7,7 @@
       "id": "atomic_data_manager",
       "name": "Atomic Data Manager",
       "tagline": "Smart cleanup and inspection of Blender data-blocks",
-      "version": "2.17.3",
+      "version": "2.17.4",
       "type": "add-on",
       "maintainer": "RaincloudTheDragon",
       "license": [
@@ -19,16 +19,16 @@
         "management",
         "cleanup"
       ],
-      "archive_url": "https://github.com/RaincloudTheDragon/atomic-data-manager/releases/download/v2.17.3/Atomic_Data_Manager.v2.17.3.zip",
-      "archive_size": 193890,
-      "archive_hash": "sha256:81bf8f1d80ce7be5b7eb427a9ff35a026afef62dfba13a58ec57396383cd541b"
+      "archive_url": "https://github.com/RaincloudTheDragon/atomic-data-manager/releases/download/v2.17.4/Atomic_Data_Manager.v2.17.4.zip",
+      "archive_size": 196568,
+      "archive_hash": "sha256:3d21512477da6e374efcba29b6c002e2df6c39f91e6a1f6b53adfe2fa3ec0cde"
     },
     {
       "schema_version": "1.0.0",
       "id": "based_blendfile_packer",
       "name": "BasedBlendfilePacker",
       "tagline": "Farm-agnostic blendfile packing for any render pipeline",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "add-on",
       "maintainer": "RaincloudTheDragon",
       "license": [
@@ -41,16 +41,16 @@
         "utility",
         "assets"
       ],
-      "archive_url": "https://github.com/RaincloudTheDragon/based-blendfile-packer/releases/download/v0.3.0/BasedBlendfilePacker.v0.3.0.zip",
-      "archive_size": 248266,
-      "archive_hash": "sha256:bfaed55f6be03df5591b69c1508a0ca4e032a9a4ccf2823f5f98351478d3814d"
+      "archive_url": "https://github.com/RaincloudTheDragon/based-blendfile-packer/releases/download/v0.4.0/BasedBlendfilePacker.v0.4.0.zip",
+      "archive_size": 255843,
+      "archive_hash": "sha256:76e57bb5df3e074c680b41ac86e2eafdba1e0c2a212ab11053a91a1a2a4caaed"
     },
     {
       "schema_version": "1.0.0",
       "id": "basedplayblast",
       "name": "BasedPlayblast",
       "tagline": "Easily create playblasts from Blender and Flamenco",
-      "version": "2.8.1",
+      "version": "2.8.2",
       "type": "add-on",
       "maintainer": "RaincloudTheDragon <raincloudthedragon@gmail.com>",
       "license": [
@@ -67,16 +67,16 @@
         "Workflow",
         "Video"
       ],
-      "archive_url": "https://github.com/RaincloudTheDragon/BasedPlayblast/releases/download/2.8.1/BasedPlayblast.2.8.1.zip",
-      "archive_size": 57862,
-      "archive_hash": "sha256:ae8657532b2716f01cac077f1ed476d6495dbcad05a0f14286a48650fa06f8a8"
+      "archive_url": "https://github.com/RaincloudTheDragon/BasedPlayblast/releases/download/v2.8.2/BasedPlayblast.v2.8.2.zip",
+      "archive_size": 64846,
+      "archive_hash": "sha256:7c2e4be49243a7a94703708651685ac6410a24ba38ad26ae55e8a32baf63e307"
     },
     {
       "schema_version": "1.0.0",
       "id": "dynamiclibrarymanager",
       "name": "Dynamic Library Manager",
       "tagline": "Character migrator and linked library tools",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "type": "add-on",
       "maintainer": "RaincloudTheDragon <raincloudthedragon@gmail.com>",
       "license": [
@@ -87,16 +87,16 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "https://github.com/RaincloudTheDragon/Dynamic-Library-Manager/releases/download/v0.9.0/Dynamic_Library_Manager.v0.9.0.zip",
-      "archive_size": 134913,
-      "archive_hash": "sha256:8de123cfb2708f9adb1c7b9ac6b812658ee815724df73a6e4ff82a9a0ad0c4dc"
+      "archive_url": "https://github.com/RaincloudTheDragon/Dynamic-Library-Manager/releases/download/v0.9.1/Dynamic_Library_Manager.v0.9.1.zip",
+      "archive_size": 139700,
+      "archive_hash": "sha256:cb30ca9f9603a6ba5b565611908d1eeec41cf78cb18435af6d6501ae56f4dfbe"
     },
     {
       "schema_version": "1.0.0",
       "id": "rainclouds_bulk_scene_tools",
       "name": "Raincloud's Bulk Scene Tools",
       "tagline": "Bulk utilities for optimizing scene data",
-      "version": "0.22.0",
+      "version": "0.22.1",
       "type": "add-on",
       "maintainer": "RaincloudTheDragon <raincloudthedragon@gmail.com>",
       "license": [
@@ -112,9 +112,9 @@
         "Workflow",
         "Materials"
       ],
-      "archive_url": "https://github.com/RaincloudTheDragon/Rainys-Bulk-Scene-Tools/releases/download/v0.22.0/Rainys_Bulk_Scene_Tools.v0.22.0.zip",
-      "archive_size": 123547,
-      "archive_hash": "sha256:fa38b4f6641c55d61b8fd1f7e60bae5e5acf0cf1f88647ce2583db39d0a68a00"
+      "archive_url": "https://github.com/RaincloudTheDragon/Rainys-Bulk-Scene-Tools/releases/download/v0.22.1/Rainys_Bulk_Scene_Tools.v0.22.1.zip",
+      "archive_size": 126252,
+      "archive_hash": "sha256:b2a7ee9651dc82290cb0863628aaee5d40f4f5cc06c861f5c3d7e6e5458c476d"
     }
   ]
 }
